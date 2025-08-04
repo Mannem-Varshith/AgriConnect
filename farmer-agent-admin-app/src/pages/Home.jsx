@@ -1,7 +1,6 @@
 import React, { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-import 'animate.css';
 
 export default function Home() {
   const { user } = useContext(AuthContext);

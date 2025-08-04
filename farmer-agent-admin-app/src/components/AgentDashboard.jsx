@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ToastContext } from '../context/ToastContext';
 import { AuthContext } from '../context/AuthContext';
+import { ToastContext } from '../context/ToastContext';
+import CropRecommendationModal from './CropRecommendationModal';
 
 const sidebarLinks = [
   { id: 'dashboard', icon: 'fas fa-home', label: 'Dashboard' },
@@ -47,6 +48,7 @@ const AgentDashboard = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState('date');
   const [filterStatus, setFilterStatus] = useState('all');
+  const [showCropModal, setShowCropModal] = useState(false);
 
   const handleQuickStatClick = (statType) => {
     showToast(`Viewing ${statType} details`, 'info');
@@ -1453,31 +1455,28 @@ const AgentDashboard = () => {
                 <div className="card h-100">
                   <div className="card-header">
                     <h5 className="mb-0">
-                      <i className="fas fa-seedling me-2"></i>Crop Prediction
+                      <i className="fas fa-seedling me-2"></i>Crop Recommendation
                     </h5>
                   </div>
                   <div className="card-body">
-                    <p className="text-muted">Predict crop yields and optimal planting times using AI.</p>
+                    <p className="text-muted">Get AI-powered crop recommendations based on soil parameters and environmental conditions.</p>
                     <div className="mb-3">
-                      <label className="form-label">Select Crop</label>
-                      <select className="form-select">
-                        <option>Wheat</option>
-                        <option>Rice</option>
-                        <option>Corn</option>
-                        <option>Cotton</option>
-                      </select>
+                      <div className="alert alert-info">
+                        <i className="fas fa-info-circle me-2"></i>
+                        <strong>Features:</strong>
+                        <ul className="mb-0 mt-2">
+                          <li>Soil nutrient analysis</li>
+                          <li>Weather-based predictions</li>
+                          <li>Yield and price forecasting</li>
+                          <li>Seasonal recommendations</li>
+                        </ul>
+                      </div>
                     </div>
-                    <div className="mb-3">
-                      <label className="form-label">Region</label>
-                      <select className="form-select">
-                        <option>North Region</option>
-                        <option>South Region</option>
-                        <option>East Region</option>
-                        <option>West Region</option>
-                      </select>
-                    </div>
-                    <button className="btn btn-primary-custom w-100">
-                      <i className="fas fa-magic me-2"></i>Generate Prediction
+                    <button 
+                      className="btn btn-primary-custom w-100"
+                      onClick={() => setShowCropModal(true)}
+                    >
+                      <i className="fas fa-magic me-2"></i>Launch Crop Recommendation
                     </button>
                   </div>
                 </div>
@@ -1519,31 +1518,29 @@ const AgentDashboard = () => {
                 <div className="card h-100">
                   <div className="card-header">
                     <h5 className="mb-0">
-                      <i className="fas fa-chart-line me-2"></i>Price Prediction
+                      <i className="fas fa-chart-line me-2"></i>Prize Prediction Model
                     </h5>
                   </div>
                   <div className="card-body">
-                    <p className="text-muted">Predict market prices for crops using historical data.</p>
+                    <p className="text-muted">Advanced price prediction for agricultural commodities using machine learning algorithms.</p>
                     <div className="mb-3">
-                      <label className="form-label">Crop</label>
-                      <select className="form-select">
-                        <option>Wheat</option>
-                        <option>Rice</option>
-                        <option>Corn</option>
-                        <option>Cotton</option>
-                      </select>
+                      <div className="alert alert-info">
+                        <i className="fas fa-info-circle me-2"></i>
+                        <strong>What you'll find:</strong>
+                        <ul className="mb-0 mt-2">
+                          <li>Real-time price predictions for multiple crops</li>
+                          <li>Historical price trend analysis</li>
+                          <li>Market volatility indicators</li>
+                          <li>Seasonal price forecasting</li>
+                          <li>Interactive price charts and graphs</li>
+                        </ul>
+                      </div>
                     </div>
-                    <div className="mb-3">
-                      <label className="form-label">Time Period</label>
-                      <select className="form-select">
-                        <option>Next Month</option>
-                        <option>Next 3 Months</option>
-                        <option>Next 6 Months</option>
-                        <option>Next Year</option>
-                      </select>
-                    </div>
-                    <button className="btn btn-primary-custom w-100">
-                      <i className="fas fa-calculator me-2"></i>Predict Price
+                    <button 
+                      className="btn btn-primary-custom w-100"
+                      onClick={() => window.open('https://prize-prediction-model-of-each-crop.streamlit.app/', '_blank')}
+                    >
+                      <i className="fas fa-external-link-alt me-2"></i>Open Prize Prediction Model
                     </button>
                   </div>
                 </div>
@@ -1749,6 +1746,79 @@ const AgentDashboard = () => {
           </div>
         );
 
+      case 'analytics':
+        return (
+          <div>
+            <h4 className="mb-4">Analytics Dashboard</h4>
+            <div className="row">
+              <div className="col-md-6 mb-4">
+                <div className="card">
+                  <div className="card-header">
+                    <h5 className="mb-0">Advanced Analytics</h5>
+                  </div>
+                  <div className="card-body">
+                    <p className="text-muted">Access comprehensive analytics and insights for better decision making.</p>
+                    <div className="mb-3">
+                      <div className="alert alert-info">
+                        <i className="fas fa-info-circle me-2"></i>
+                        <strong>Features:</strong>
+                        <ul className="mb-0 mt-2">
+                          <li>Real-time data visualization</li>
+                          <li>Performance metrics</li>
+                          <li>Trend analysis</li>
+                          <li>Predictive analytics</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <button 
+                      className="btn btn-primary-custom w-100"
+                      onClick={() => window.open('https://agriconnectdashboard.streamlit.app/', '_blank')}
+                    >
+                      <i className="fas fa-external-link-alt me-2"></i>Open Analytics Dashboard
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div className="col-md-6 mb-4">
+                <div className="card">
+                  <div className="card-header">
+                    <h5 className="mb-0">Quick Analytics</h5>
+                  </div>
+                  <div className="card-body">
+                    <p className="text-muted">Quick overview of key performance indicators.</p>
+                    <div className="row g-3">
+                      <div className="col-6">
+                        <div className="text-center p-3 border rounded">
+                          <div className="fw-bold fs-4 text-primary">24</div>
+                          <div className="small text-muted">Total Farmers</div>
+                        </div>
+                      </div>
+                      <div className="col-6">
+                        <div className="text-center p-3 border rounded">
+                          <div className="fw-bold fs-4 text-success">18</div>
+                          <div className="small text-muted">Active Crops</div>
+                        </div>
+                      </div>
+                      <div className="col-6">
+                        <div className="text-center p-3 border rounded">
+                          <div className="fw-bold fs-4 text-warning">₹2.5L</div>
+                          <div className="small text-muted">Revenue</div>
+                        </div>
+                      </div>
+                      <div className="col-6">
+                        <div className="text-center p-3 border rounded">
+                          <div className="fw-bold fs-4 text-info">75%</div>
+                          <div className="small text-muted">Success Rate</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
       case 'reports':
         return (
           <div>
@@ -1819,6 +1889,16 @@ const AgentDashboard = () => {
         {renderTopbar()}
         {renderContent()}
       </div>
+      
+      {/* Crop Recommendation Modal */}
+      <CropRecommendationModal
+        isOpen={showCropModal}
+        onClose={() => setShowCropModal(false)}
+        onPredictionComplete={(predictions) => {
+          showToast('Crop recommendations generated successfully!', 'success');
+          // You can add additional logic here to save or process the predictions
+        }}
+      />
     </div>
   );
 };

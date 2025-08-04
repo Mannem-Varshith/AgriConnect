@@ -1,12 +1,11 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ToastContext } from '../context/ToastContext';
 import { AuthContext } from '../context/AuthContext';
+import { ToastContext } from '../context/ToastContext';
 
 const sidebarLinks = [
   { id: 'dashboard', icon: 'fas fa-home', label: 'Dashboard' },
   { id: 'soil', icon: 'fas fa-tint', label: 'Soil & Water' },
-  { id: 'weather', icon: 'fas fa-cloud-sun', label: 'Weather' },
   { id: 'tasks', icon: 'fas fa-tasks', label: 'Task Management' },
   { id: 'labor', icon: 'fas fa-users', label: 'Labor Management' },
   { id: 'analytics', icon: 'fas fa-chart-bar', label: 'Report & Analytics' },
@@ -18,6 +17,7 @@ const sidebarLinks = [
 const FarmerDashboard = () => {
   const navigate = useNavigate();
   const { user, logout } = useContext(AuthContext);
+  const { showToast } = useContext(ToastContext);
   const [activeSidebar, setActiveSidebar] = useState('dashboard');
   const [activeTab, setActiveTab] = useState('overview');
   const [cropForm, setCropForm] = useState({ cropName: '', startDate: '', endDate: '', quantity: '', price: '', status: 'pending' });
@@ -26,17 +26,6 @@ const FarmerDashboard = () => {
   const [mediaUpload, setMediaUpload] = useState({ description: '', file: null });
   const [payments, setPayments] = useState([]);
   const [soilHealth, setSoilHealth] = useState({ ph: '6.8', nitrogen: 'High', phosphorus: 'Medium', potassium: 'High', moisture: '75%' });
-  const [weatherData, setWeatherData] = useState({
-    location: 'Hyderabad, Telangana',
-    day: 'Monday',
-    date: 'January 22, 2024',
-    temperature: '28°C',
-    high: '32°C',
-    low: '22°C',
-    condition: 'Partly Cloudy',
-    humidity: '65%',
-    windSpeed: '12 km/h'
-  });
   const [quickStats, setQuickStats] = useState({
     totalCrops: 8,
     earnings: 45000,
@@ -127,10 +116,9 @@ const FarmerDashboard = () => {
       { id: 3, name: 'Corn', startDate: '2024-03-01', endDate: '2024-08-01', status: 'active', quantity: '400 kg', price: '₹20/kg', totalValue: '₹8,000', progress: 35 }
     ]);
     setNotifications([
-      { id: 1, type: 'weather', title: 'Weather Alert', message: 'Heavy rainfall expected in next 48 hours. Protect your crops.', timestamp: '2024-01-20 10:30 AM', read: false, priority: 'high' },
-      { id: 2, type: 'prediction', title: 'Crop Prediction', message: 'Rice prices expected to increase by 15% in next month.', timestamp: '2024-01-19 02:15 PM', read: true, priority: 'medium' },
-      { id: 3, type: 'pesticide', title: 'Pesticide Recommendation', message: 'Apply neem-based pesticide to prevent pest infestation.', timestamp: '2024-01-18 09:45 AM', read: false, priority: 'high' },
-      { id: 4, type: 'harvest', title: 'Harvest Reminder', message: 'Your wheat crop is ready for harvest in 2 weeks.', timestamp: '2024-01-17 03:20 PM', read: false, priority: 'medium' }
+      { id: 1, type: 'prediction', title: 'Crop Prediction', message: 'Rice prices expected to increase by 15% in next month.', timestamp: '2024-01-19 02:15 PM', read: true, priority: 'medium' },
+      { id: 2, type: 'pesticide', title: 'Pesticide Recommendation', message: 'Apply neem-based pesticide to prevent pest infestation.', timestamp: '2024-01-18 09:45 AM', read: false, priority: 'high' },
+      { id: 3, type: 'harvest', title: 'Harvest Reminder', message: 'Your wheat crop is ready for harvest in 2 weeks.', timestamp: '2024-01-17 03:20 PM', read: false, priority: 'medium' }
     ]);
     setPayments([
       { id: 1, service: 'Rice Cultivation', estimatedCost: '₹8,000', serviceFee: '₹2,000', profitShare: '₹1,875', total: '₹11,875', status: 'paid', date: '2024-01-15' },
@@ -201,10 +189,7 @@ const FarmerDashboard = () => {
           <i className="fas fa-rupee-sign me-2"></i>
           Payments
         </button>
-        <button className={`nav-link ${activeSidebar === 'weather' ? 'active' : ''}`} onClick={() => setActiveSidebar('weather')}>
-          <i className="fas fa-cloud-sun me-2"></i>
-          Weather
-        </button>
+
         <button className={`nav-link ${activeSidebar === 'soil' ? 'active' : ''}`} onClick={() => setActiveSidebar('soil')}>
           <i className="fas fa-leaf me-2"></i>
           Soil Health
@@ -395,26 +380,6 @@ const FarmerDashboard = () => {
             <div className="text-muted mb-2">Optimize Your Farm Operations with Real-Time Insights</div>
           </div>
           <div className="row g-4 mb-2">
-      <div className="col-md-6">
-              <div className="card h-100">
-                <div className="d-flex align-items-center mb-2">
-                  <span className="badge bg-success me-2"><i className="fas fa-map-marker-alt me-1"></i>{weatherData.location}</span>
-                  <span className="badge bg-light text-dark ms-auto">C</span>
-                  <span className="badge bg-light text-dark ms-2">F</span>
-                </div>
-                <div className="d-flex align-items-center mb-2">
-                  <div className="me-3">
-                    <div className="fw-bold fs-5">{weatherData.day}</div>
-                    <div className="text-muted small">{weatherData.date}</div>
-                  </div>
-                  <div className="ms-auto text-end">
-                    <div className="fw-bold fs-3">{weatherData.temperature}</div>
-                    <div className="text-muted">High: {weatherData.high} Low: {weatherData.low}</div>
-                    <div className="fw-bold text-success">{weatherData.condition}</div>
-                  </div>
-                </div>
-              </div>
-            </div>
             <div className="col-md-6">
               <div className="card h-100">
                 <div className="fw-bold mb-2">Production Overview</div>
@@ -433,6 +398,24 @@ const FarmerDashboard = () => {
                   <span>Wheat 30%</span>
                   <span>Corn 20%</span>
                   <span>Rice 50%</span>
+                </div>
+              </div>
+            </div>
+            <div className="col-md-6">
+              <div className="card h-100">
+                <div className="fw-bold mb-2">Crop Health Overview</div>
+                <div className="d-flex align-items-center justify-content-between">
+                  <div>
+                    <span className="badge bg-light text-dark">This Month</span>
+                  </div>
+                  <div className="fw-bold fs-4" style={{color: '#4caf50'}}>85%</div>
+                </div>
+                <div className="progress mt-3" style={{height: 12, borderRadius: 6}}>
+                  <div className="progress-bar bg-success" style={{width: '85%'}}></div>
+                </div>
+                <div className="d-flex justify-content-between mt-2 small">
+                  <span>Healthy: 85%</span>
+                  <span>Needs Care: 15%</span>
                 </div>
               </div>
             </div>
@@ -644,99 +627,7 @@ const FarmerDashboard = () => {
     </div>
   );
 
-  // WEATHER PAGE
-  const renderWeather = () => (
-    <div className="container-fluid py-4">
-      <div className="row g-4">
-        <div className="col-12">
-          <h2 className="fw-bold mb-4">Weather Information</h2>
-        </div>
-        
-        <div className="col-md-8">
-          <div className="card mb-4">
-            <div className="d-flex justify-content-between align-items-center mb-3">
-              <div>
-                <div className="fw-bold fs-4">{weatherData.location}</div>
-                <div className="text-muted">{weatherData.day}, {weatherData.date}</div>
-              </div>
-              <div className="text-end">
-                <div className="fw-bold fs-2">{weatherData.temperature}</div>
-                <div className="text-muted">High: {weatherData.high}° Low: {weatherData.low}°</div>
-              </div>
-            </div>
-            
-            <div className="row g-3">
-              <div className="col-md-3">
-                <div className="text-center p-3 border rounded">
-                  <i className="fas fa-tint fa-2x text-info mb-2"></i>
-                  <div className="fw-bold">{weatherData.humidity}</div>
-                  <div className="small text-muted">Humidity</div>
-                </div>
-              </div>
-              <div className="col-md-3">
-                <div className="text-center p-3 border rounded">
-                  <i className="fas fa-wind fa-2x text-secondary mb-2"></i>
-                  <div className="fw-bold">{weatherData.windSpeed}</div>
-                  <div className="small text-muted">Wind Speed</div>
-                </div>
-              </div>
-              <div className="col-md-3">
-                <div className="text-center p-3 border rounded">
-                  <i className="fas fa-sun fa-2x text-warning mb-2"></i>
-                  <div className="fw-bold">UV Index</div>
-                  <div className="small text-muted">Moderate</div>
-                </div>
-              </div>
-              <div className="col-md-3">
-                <div className="text-center p-3 border rounded">
-                  <i className="fas fa-eye fa-2x text-primary mb-2"></i>
-                  <div className="fw-bold">Visibility</div>
-                  <div className="small text-muted">10 km</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <div className="col-md-4">
-          <div className="card mb-4">
-            <div className="fw-bold mb-3">7-Day Forecast</div>
-            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, index) => (
-              <div key={index} className="d-flex justify-content-between align-items-center mb-2 p-2 border rounded">
-                <div>
-                  <div className="fw-bold">{day}</div>
-                  <div className="small text-muted">20 Jan</div>
-                </div>
-                <div className="text-center">
-                  <i className="fas fa-sun text-warning"></i>
-                </div>
-                <div className="text-end">
-                  <div className="fw-bold">28°</div>
-                  <div className="small text-muted">18°</div>
-                </div>
-            </div>
-          ))}
-          </div>
-        </div>
-
-        <div className="col-12">
-          <div className="card">
-            <div className="fw-bold mb-3">Weather Alerts</div>
-            <div className="alert alert-warning">
-              <i className="fas fa-exclamation-triangle me-2"></i>
-              <strong>Heavy Rainfall Warning:</strong> Expected heavy rainfall in the next 48 hours. 
-              Protect your crops and ensure proper drainage.
-            </div>
-            <div className="alert alert-info">
-              <i className="fas fa-info-circle me-2"></i>
-              <strong>Temperature Alert:</strong> Temperatures expected to rise above 35°C this week. 
-              Consider additional irrigation for sensitive crops.
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
 
   // TASK MANAGEMENT PAGE
   const renderTaskManagement = () => (
@@ -1121,12 +1012,7 @@ const FarmerDashboard = () => {
         <div className="col-md-6">
           <div className="card mb-4">
             <div className="fw-bold mb-3">Notification Settings</div>
-            <div className="form-check mb-3">
-              <input className="form-check-input" type="checkbox" id="weatherAlerts" checked />
-              <label className="form-check-label" for="weatherAlerts">
-                Weather Alerts
-              </label>
-            </div>
+
             <div className="form-check mb-3">
               <input className="form-check-input" type="checkbox" id="cropUpdates" checked />
               <label className="form-check-label" for="cropUpdates">
@@ -1462,35 +1348,41 @@ const FarmerDashboard = () => {
               <div className="col-md-4">
                 <div className="card">
                   <div className="card-header">
-                    <h5 className="mb-0">Weather Update</h5>
+                    <h5 className="mb-0"> Weather</h5>
                   </div>
                   <div className="card-body text-center">
                     <i className="fas fa-cloud-sun fa-3x text-warning mb-3"></i>
-                    <h4>{weatherData.temperature}</h4>
-                    <p className="text-muted">{weatherData.condition}</p>
-                    <div className="row text-center">
+                    <h4>28°C</h4>
+                    <p className="text-muted">Partly Cloudy</p>
+                    <div className="row text-center mb-3">
                       <div className="col-4">
                         <div className="text-center">
                           <i className="fas fa-thermometer-half text-danger mb-2"></i>
                           <div className="fw-bold">High</div>
-                          <div className="text-muted">{weatherData.high}</div>
+                          <div className="text-muted">32°C</div>
                         </div>
                       </div>
                       <div className="col-4">
                         <div className="text-center">
                           <i className="fas fa-thermometer-empty text-info mb-2"></i>
                           <div className="fw-bold">Low</div>
-                          <div className="text-muted">{weatherData.low}</div>
+                          <div className="text-muted">24°C</div>
                         </div>
                       </div>
                       <div className="col-4">
                         <div className="text-center">
                           <i className="fas fa-tint text-primary mb-2"></i>
                           <div className="fw-bold">Humidity</div>
-                          <div className="text-muted">{weatherData.humidity}</div>
+                          <div className="text-muted">65%</div>
                         </div>
                       </div>
                     </div>
+                    <button 
+                      className="btn btn-primary-custom w-100"
+                      onClick={() => window.open('https://weathermodel-1.streamlit.app/', '_blank')}
+                    >
+                      <i className="fas fa-external-link-alt me-2"></i>Open Advanced Weather Analysis
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1962,91 +1854,7 @@ const FarmerDashboard = () => {
           </div>
         );
 
-      case 'weather':
-        return (
-          <div>
-            <h4 className="mb-4">Weather Information</h4>
-            <div className="row">
-              <div className="col-md-6">
-                <div className="card">
-                  <div className="card-header">
-                    <h5 className="mb-0">Current Weather</h5>
-                  </div>
-                  <div className="card-body text-center">
-                    <i className="fas fa-cloud-sun fa-4x text-warning mb-3"></i>
-                    <h2>{weatherData.temperature}</h2>
-                    <h5 className="text-muted">{weatherData.condition}</h5>
-                    <p className="text-muted">{weatherData.location}</p>
-                    <div className="row mt-4">
-                      <div className="col-4">
-                        <div className="text-center">
-                          <i className="fas fa-thermometer-half text-danger mb-2"></i>
-                          <div className="fw-bold">High</div>
-                          <div className="text-muted">{weatherData.high}</div>
-                        </div>
-                      </div>
-                      <div className="col-4">
-                        <div className="text-center">
-                          <i className="fas fa-thermometer-empty text-info mb-2"></i>
-                          <div className="fw-bold">Low</div>
-                          <div className="text-muted">{weatherData.low}</div>
-                        </div>
-                      </div>
-                      <div className="col-4">
-                        <div className="text-center">
-                          <i className="fas fa-tint text-primary mb-2"></i>
-                          <div className="fw-bold">Humidity</div>
-                          <div className="text-muted">{weatherData.humidity}</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="col-md-6">
-                <div className="card">
-                  <div className="card-header">
-                    <h5 className="mb-0">Weather Forecast</h5>
-                  </div>
-                  <div className="card-body">
-                    <div className="list-group">
-                      <div className="list-group-item d-flex justify-content-between align-items-center">
-                        <div>
-                          <div className="fw-bold">Tomorrow</div>
-                          <small className="text-muted">Partly Cloudy</small>
-                        </div>
-                        <div className="text-end">
-                          <div className="fw-bold">28°C</div>
-                          <small className="text-muted">22°C</small>
-                        </div>
-                      </div>
-                      <div className="list-group-item d-flex justify-content-between align-items-center">
-                        <div>
-                          <div className="fw-bold">Wednesday</div>
-                          <small className="text-muted">Sunny</small>
-                        </div>
-                        <div className="text-end">
-                          <div className="fw-bold">30°C</div>
-                          <small className="text-muted">24°C</small>
-                        </div>
-                      </div>
-                      <div className="list-group-item d-flex justify-content-between align-items-center">
-                        <div>
-                          <div className="fw-bold">Thursday</div>
-                          <small className="text-muted">Light Rain</small>
-                        </div>
-                        <div className="text-end">
-                          <div className="fw-bold">26°C</div>
-                          <small className="text-muted">20°C</small>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        );
+
 
       case 'soil':
         return (
@@ -2128,6 +1936,71 @@ const FarmerDashboard = () => {
                     <button className="btn btn-primary-custom w-100 mt-3">
                       <i className="fas fa-calendar me-2"></i>Schedule Soil Test
                     </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'weather':
+        return (
+          <div>
+            <h4 className="mb-4">Advanced Weather Analysis</h4>
+            <div className="row">
+              <div className="col-md-8 mb-4">
+                <div className="card">
+                  <div className="card-header">
+                    <h5 className="mb-0">Weather Analysis Dashboard</h5>
+                  </div>
+                  <div className="card-body">
+                    <p className="text-muted">Access comprehensive weather analysis and forecasting tools for better agricultural planning.</p>
+                    <div className="mb-3">
+                      <div className="alert alert-info">
+                        <i className="fas fa-info-circle me-2"></i>
+                        <strong>Features:</strong>
+                        <ul className="mb-0 mt-2">
+                          <li>Advanced weather forecasting</li>
+                          <li>Agricultural weather insights</li>
+                          <li>Climate pattern analysis</li>
+                          <li>Crop-specific weather recommendations</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <button 
+                      className="btn btn-primary-custom w-100"
+                      onClick={() => window.open('https://weathermodel-1.streamlit.app/', '_blank')}
+                    >
+                      <i className="fas fa-external-link-alt me-2"></i>Open Advanced Weather Analysis
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div className="col-md-4 mb-4">
+                <div className="card">
+                  <div className="card-header">
+                    <h5 className="mb-0">Quick Weather Info</h5>
+                  </div>
+                  <div className="card-body text-center">
+                    <i className="fas fa-cloud-sun fa-3x text-warning mb-3"></i>
+                    <h4>28°C</h4>
+                    <p className="text-muted">Partly Cloudy</p>
+                    <div className="row text-center">
+                      <div className="col-6">
+                        <div className="text-center">
+                          <i className="fas fa-thermometer-half text-danger mb-2"></i>
+                          <div className="fw-bold">High</div>
+                          <div className="text-muted">32°C</div>
+                        </div>
+                      </div>
+                      <div className="col-6">
+                        <div className="text-center">
+                          <i className="fas fa-thermometer-empty text-info mb-2"></i>
+                          <div className="fw-bold">Low</div>
+                          <div className="text-muted">24°C</div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

@@ -1,7 +1,6 @@
-import React, { useState, useContext, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 import { ToastContext } from '../context/ToastContext';
-import 'animate.css';
 
 const defaultAvatars = {
   farmer: 'https://randomuser.me/api/portraits/men/32.jpg',

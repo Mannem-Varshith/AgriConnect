@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ToastContext } from '../context/ToastContext';
 import { AuthContext } from '../context/AuthContext';
+import { ToastContext } from '../context/ToastContext';
 
 const sidebarLinks = [
   { id: 'dashboard', icon: 'fas fa-home', label: 'Dashboard' },
@@ -1454,6 +1454,38 @@ const AdminDashboard = () => {
                         <div className="progress-bar bg-info" style={{width: '92%'}}></div>
                       </div>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Advanced Analytics Button */}
+            <div className="row mt-4">
+              <div className="col-12">
+                <div className="card">
+                  <div className="card-header">
+                    <h5 className="mb-0">Advanced Analytics</h5>
+                  </div>
+                  <div className="card-body">
+                    <p className="text-muted">Access comprehensive analytics and insights for better decision making.</p>
+                    <div className="mb-3">
+                      <div className="alert alert-info">
+                        <i className="fas fa-info-circle me-2"></i>
+                        <strong>Features:</strong>
+                        <ul className="mb-0 mt-2">
+                          <li>Real-time data visualization</li>
+                          <li>Performance metrics</li>
+                          <li>Trend analysis</li>
+                          <li>Predictive analytics</li>
+                        </ul>
+                      </div>
+                    </div>
+                    <button 
+                      className="btn btn-primary-custom w-100"
+                      onClick={() => window.open('https://agriconnectdashboard.streamlit.app/', '_blank')}
+                    >
+                      <i className="fas fa-external-link-alt me-2"></i>Open Analytics Dashboard
+                    </button>
                   </div>
                 </div>
               </div>
